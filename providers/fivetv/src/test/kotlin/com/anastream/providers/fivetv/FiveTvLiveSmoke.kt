@@ -61,6 +61,24 @@ object FiveTvLiveSmoke {
                 val videos = source.fetchVideoLinks(episodes.first().url)
                 check(videos.isNotEmpty()) { "No readable public streams" }
                 println("Live $kind resolution: ${videos.size} streams")
+                val readable = videos.any { video -> withContext(Dispatchers.IO) {
+                    try {
+                        val connection = URI(video.url).toURL().openConnection() as HttpURLConnection
+                        connection.connectTimeout = 8_000
+                        connection.readTimeout = 8_000
+                        video.headers.orEmpty().forEach(connection::setRequestProperty)
+                        connection.setRequestProperty("Range", "bytes=0-1023")
+                        try {
+                            if (connection.responseCode !in 200..299) false else {
+                                val bytes = connection.inputStream.use { it.readNBytes(1024) }
+                                val prefix = bytes.toString(Charsets.UTF_8).trimStart()
+                                bytes.isNotEmpty() && !prefix.startsWith("<!DOCTYPE", true) && !prefix.startsWith("<html", true)
+                            }
+                        } finally { connection.disconnect() }
+                    } catch (_: Exception) { false }
+                } }
+                check(readable) { "Resolved $kind media was not readable with its playback headers" }
+                println("Live $kind media access: verified")
             }
         }
         println("FIVETV_LIVE_SMOKE_OK")

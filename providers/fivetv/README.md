@@ -7,7 +7,9 @@ Both sources can remain installed; this provider needs no app SDK change.
 Supports the site's current layout: home slider and sections, movies, series, anime categories,
 latest episodes, Arabic/English search, archive/search pagination, details, season panels and
 ordered episodes. Each home section opens its own listing, preserving category/filter query
-parameters. Public playback tabs, video/source markup, bounded iframe traversal and standard
+parameters. Public playback uses the site's `ftv_71_access_url` request to obtain a fresh temporary
+player URL before opening 71Stream/Ultra4Vid. The complete site-issued URL is used unchanged.
+71Stream's Inertia player props, video/source markup, bounded iframe traversal and standard
 dictionary-packed player strings are supported without executing JavaScript.
 
 Only public playback entries are considered. VIP, locked and DRM-marked servers are excluded.
@@ -27,5 +29,7 @@ The Android package contains only this provider's code.
 ```
 
 The default live check verifies browsing, paginated search, details, seasons and episodes.
-The optional resolution check additionally requires public player hosts to be readable from
-the testing network. It can fail when a host requires browser verification.
+The optional resolution check additionally resolves fresh public movie/episode streams and
+verifies media access using their playback headers. It can fail when a host requires browser
+verification or the service is unavailable. Version 2 fixes the missing public access request
+and 71Stream player-props parsing from version 1.

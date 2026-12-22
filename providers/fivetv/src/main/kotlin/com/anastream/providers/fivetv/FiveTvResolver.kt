@@ -3,6 +3,7 @@ package com.anastream.providers.fivetv
 import com.anastream.app.data.model.MediaVideo
 import com.anastream.extensions.api.ExtensionHost
 import java.net.URI
+import java.net.URLEncoder
 import java.util.concurrent.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -12,9 +13,11 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
+import org.json.JSONObject
+import org.json.JSONTokener
 
 internal class FiveTvResolver(private val host: ExtensionHost) {
-    private data class Server(val url: String, val name: String)
+    private data class Server(val url: String, val name: String, val id: String = "")
     private data class Outcome(val videos: List<MediaVideo>, val failure: Exception? = null)
     private val permits = Semaphore(4)
 
@@ -30,7 +33,7 @@ internal class FiveTvResolver(private val host: ExtensionHost) {
                 val name = listOf(element.selectFirst(".watch-server-name")?.text().orEmpty(),
                     element.selectFirst(".watch-quality")?.text().orEmpty()).filter(String::isNotBlank).joinToString(" ")
                     .ifBlank { element.text().trim().ifBlank { "Five Tv" } }
-                Server(url, name)
+                Server(url, name, element.attr("data-server-id"))
             }.distinctBy { it.url }.take(20)
         val embedded = if (servers.isEmpty()) document.select("#watch iframe[src], .ftv-player-frame iframe[src]")
             .mapNotNull { FiveTvSource.url(it.attr("src"), document.baseUri())?.let { url -> Server(url, "Five Tv") } }
@@ -44,7 +47,8 @@ internal class FiveTvResolver(private val host: ExtensionHost) {
                 permits.withPermit {
                     try {
                         Outcome(withTimeoutOrNull(20_000) {
-                            follow(server.url, server.name, document.baseUri(), emptySet(), 0)
+                            val target = accessUrl(server, document)
+                            follow(target, server.name, document.baseUri(), emptySet(), 0)
                         }.orEmpty())
                     } catch (cancelled: CancellationException) { throw cancelled }
                     catch (failure: Exception) { Outcome(emptyList(), failure) }
@@ -56,6 +60,34 @@ internal class FiveTvResolver(private val host: ExtensionHost) {
         // Preserve host exceptions, including the app's browser-verification signal, for native UI.
         outcomes.firstOrNull { it.failure != null }?.failure?.let { throw it }
         error("Five Tv has no readable public playback server for this item")
+    }
+
+    /** Follow the same public access-URL request as Five TV's player, before opening its iframe. */
+    private suspend fun accessUrl(server: Server, document: Document): String {
+        val uri = URI(server.url)
+        if (uri.host.lowercase() !in setOf("71stream.one", "ult4vid.one", "ultra4vid.cam") || !uri.path.startsWith("/embed/")) return server.url
+        val config = document.select("script").firstNotNullOfOrNull { script ->
+            val text = script.data()
+            val marker = Regex("(?:window\\.)?FTV_SERVER_FRONTEND\\s*=").find(text) ?: return@firstNotNullOfOrNull null
+            runCatching { JSONTokener(text.substring(marker.range.last + 1)).nextValue() as? JSONObject }.getOrNull()
+        } ?: error("Five Tv public player configuration is missing")
+        val objectId = config.optLong("objectId", 0)
+        val serverId = server.id.toLongOrNull()?.takeIf { it > 0 } ?: error("Five Tv server ID is missing")
+        check(objectId > 0) { "Five Tv media ID is missing" }
+        val endpoint = FiveTvSource.siteUrl(config.optString("ajaxUrl", "/wp-admin/admin-ajax.php"))
+        val fields = linkedMapOf("action" to "ftv_71_access_url", "object_id" to objectId.toString(),
+            "server_id" to serverId.toString(), "server_type" to "watch")
+        val body = fields.entries.joinToString("&") { (key, value) -> "${URLEncoder.encode(key, "UTF-8")}=${URLEncoder.encode(value, "UTF-8")}" }
+        val response = host.request(endpoint, "POST", mapOf(
+            "User-Agent" to USER_AGENT, "Referer" to document.baseUri(), "Origin" to SITE,
+            "Content-Type" to "application/x-www-form-urlencoded; charset=UTF-8"
+        ), body)
+        check(response.statusCode in 200..299) { "Five Tv access API returned HTTP ${response.statusCode}" }
+        val result = JSONObject(response.body)
+        check(result.optBoolean("success", false)) { "Five Tv did not authorize this public playback server" }
+        // The site issues the complete temporary URL. Preserve its query parameters unchanged.
+        return FiveTvSource.url(result.optJSONObject("data")?.optString("url").orEmpty(), document.baseUri())
+            ?: error("Five Tv access API returned no playback URL")
     }
 
     private suspend fun follow(url: String, name: String, referer: String, visited: Set<String>, depth: Int): List<MediaVideo> {
@@ -87,6 +119,17 @@ internal class FiveTvResolver(private val host: ExtensionHost) {
         val doc = Jsoup.parse(html, context)
         doc.select("[data-server-vip='1'], [data-server-vip='true'], .ftv-watch-tab--vip, .is-locked, [data-drm='1'], [data-drm='true']").remove()
         val values = mutableListOf<String>()
+        doc.select("[data-page]").forEach { element ->
+            val props = runCatching { JSONObject(element.attr("data-page")).optJSONObject("props") }.getOrNull()
+            if (props != null && !props.optBoolean("isVip", false) && props.optBoolean("has_source", true)) {
+                val candidate = props.optString("url", "")
+                val mime = props.optString("mime", "")
+                if (mime.startsWith("video/") || mime in setOf("application/vnd.apple.mpegurl", "application/x-mpegURL", "application/dash+xml")) values += candidate
+            } else if (props != null) {
+                element.remove()
+            }
+            element.removeAttr("data-page")
+        }
         doc.select("video[data-link], video[src], video source[src], source[src]").forEach { element ->
             if (element.closest("[data-drm='1'], [data-drm='true']") == null) {
                 values += element.attr("data-link").ifBlank { element.attr("src") }

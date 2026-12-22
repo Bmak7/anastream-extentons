@@ -11,12 +11,12 @@ import org.junit.Assert.*
 import org.junit.Test
 
 internal class FiveTvFakeHost : ExtensionHost {
-    data class Call(val url: String, val method: String, val headers: Map<String, String>)
+    data class Call(val url: String, val method: String, val headers: Map<String, String>, val body: String? = null)
     val calls = CopyOnWriteArrayList<Call>()
     val responses = mutableMapOf<String, String>()
     var intercept: (Call) -> ExtensionResponse? = { null }
     override suspend fun request(url: String, method: String, headers: Map<String, String>, body: String?): ExtensionResponse {
-        val call = Call(url, method, headers)
+        val call = Call(url, method, headers, body)
         calls += call
         intercept(call)?.let { return it }
         return responses[url]?.let { ExtensionResponse(200, it, url) } ?: ExtensionResponse(404, "Not found", url)

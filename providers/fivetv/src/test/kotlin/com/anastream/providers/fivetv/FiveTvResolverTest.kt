@@ -8,6 +8,63 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class FiveTvResolverTest {
+    @Test fun publicServersObtainFreshSiteIssuedUrlsBeforeOpeningThePlayer() = runBlocking {
+        val authorized = "https://ult4vid.one/embed/example?access=opaque%2Bvalue&expires=123"
+        val stream = "https://cdn.example/film.mp4?sig=unchanged%2Bvalue&exp=123"
+        val host = FiveTvFakeHost().apply {
+            responses[authorized] = """<video id="playbob-video" data-link="$stream"></video>"""
+            intercept = { call -> if (call.url == "$SITE/wp-admin/admin-ajax.php") {
+                assertEquals("POST", call.method)
+                assertEquals("action=ftv_71_access_url&object_id=101&server_id=202&server_type=watch", call.body)
+                assertEquals("$SITE/movie/example/", call.headers["Referer"])
+                assertEquals(SITE, call.headers["Origin"])
+                ExtensionResponse(200, """{"success":true,"data":{"url":"$authorized"}}""", call.url)
+            } else null }
+        }
+        val html = """<script>window.FTV_SERVER_FRONTEND = {"objectId":101,"ajaxUrl":"/wp-admin/admin-ajax.php"};</script>
+            <button class="ftv-watch-tab" data-server-id="202" data-server-url="https://ult4vid.one/embed/example" data-server-vip="0">Ultra4Vid</button>"""
+        val result = FiveTvResolver(host).resolve(Jsoup.parse(html, "$SITE/movie/example/"))
+        assertEquals(stream, result.single().url)
+        assertEquals(2, host.calls.size)
+        assertEquals(authorized, host.calls.last().url)
+    }
+
+    @Test fun stream71ReadsTheSourceFromItsInertiaPageProps() = runBlocking {
+        val authorized = "https://71stream.one/embed/example?access=opaque"
+        val host = FiveTvFakeHost().apply {
+            responses[authorized] = """<div id="app" data-page='{"component":"Embed","props":{"url":"https://cdn.example/episode.mp4?exp=123&amp;sig=fixture","mime":"video/mp4","has_source":true,"isVip":false}}'></div>"""
+            intercept = { call -> if (call.method == "POST") ExtensionResponse(200,
+                """{"success":true,"data":{"url":"$authorized"}}""", call.url) else null }
+        }
+        val html = """<script>window.FTV_SERVER_FRONTEND={"objectId":101};</script>
+            <button class="ftv-watch-tab" data-server-id="202" data-server-url="https://71stream.one/embed/example" data-server-vip="0">71Stream</button>"""
+        val result = FiveTvResolver(host).resolve(Jsoup.parse(html, "$SITE/episode/example/"))
+        assertEquals("https://cdn.example/episode.mp4?exp=123&sig=fixture", result.single().url)
+        assertEquals(authorized, result.single().headers!!["Referer"])
+    }
+
+    @Test fun deniedAccessIsReportedWithoutTryingTheUnauthorizedEmbedUrl() = runBlocking {
+        val host = FiveTvFakeHost().apply {
+            intercept = { call -> ExtensionResponse(200, """{"success":false,"data":{"message":"Access denied"}}""", call.url) }
+        }
+        val html = """<script>window.FTV_SERVER_FRONTEND={"objectId":101};</script>
+            <button class="ftv-watch-tab" data-server-id="202" data-server-url="https://ult4vid.one/embed/example" data-server-vip="0">Host</button>"""
+        try { FiveTvResolver(host).resolve(Jsoup.parse(html, SITE)); fail("Denied access must fail clearly") }
+        catch (failure: IllegalStateException) { assertTrue(failure.message!!.contains("did not authorize")) }
+        assertEquals(1, host.calls.size)
+        assertEquals("POST", host.calls.single().method)
+    }
+
+    @Test fun unavailableOrPrivateInertiaSourcesAreNotExtracted() {
+        val resolver = FiveTvResolver(FiveTvFakeHost())
+        for (props in listOf(
+            """{"url":"https://private.example/vip.mp4","mime":"video/mp4","isVip":true}""",
+            """{"url":"https://cdn.example/missing.mp4","mime":"video/mp4","has_source":false}"""
+        )) {
+            assertTrue(resolver.media("""<div data-page='{"props":$props}'></div>""", SITE, "Host").isEmpty())
+        }
+    }
+
     @Test fun privateAndProtectedServersAreExcludedEvenWhenTheirUrlsAreInPlainHtml() = runBlocking {
         val host = FiveTvFakeHost()
         val html = """<section id="watch">
