@@ -25,7 +25,7 @@ additions/removals. Disabling one provider keeps it disabled across catalog refr
    return a single season with one episode so the existing details screen can play it.
 4. Edit `manifest.json`: name, description, categories, language, entry class and positive integer
    `versionCode`. **Increase `versionCode` whenever provider code changes.** IDs should never change.
-5. Run `./gradlew test`. Push to `main`; Actions tests providers, compiles DEX packages, publishes
+5. Run `./gradlew check`. Push to `main`; Actions checks the frozen SDK ABI, tests providers, compiles DEX packages, publishes
    immutable release downloads, then regenerates `repository.json`. Every provider folder with a
    `manifest.json` is discovered automatically. No app source registration is necessary.
 
@@ -55,7 +55,7 @@ packages use a different ABI and cannot be installed directly.
 Use JDK 17 and an Android SDK with platform 35 and build tools 35.0.0:
 
 ```sh
-./gradlew test
+./gradlew check
 python3 scripts/build_catalog.py --sdk-root /path/to/Android/Sdk \
   --download-base https://github.com/Bmak7/anastream-extentons/releases/download/YOUR_TAG
 ```

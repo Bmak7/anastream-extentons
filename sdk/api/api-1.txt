@@ -1,0 +1,311 @@
+Compiled from "Models.kt"
+public final class com.anastream.app.data.model.AudioTrack {
+  public com.anastream.app.data.model.AudioTrack(java.lang.String, java.lang.String);
+  public final java.lang.String getUrl();
+  public final java.lang.String getLang();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final com.anastream.app.data.model.AudioTrack copy(java.lang.String, java.lang.String);
+  public static com.anastream.app.data.model.AudioTrack copy$default(com.anastream.app.data.model.AudioTrack, java.lang.String, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "MediaCategory.kt"
+public final class com.anastream.app.data.model.MediaCategory extends java.lang.Enum<com.anastream.app.data.model.MediaCategory> {
+  public static final com.anastream.app.data.model.MediaCategory MOVIE;
+  public static final com.anastream.app.data.model.MediaCategory SERIES;
+  public static final com.anastream.app.data.model.MediaCategory ANIME;
+  public static com.anastream.app.data.model.MediaCategory[] values();
+  public static com.anastream.app.data.model.MediaCategory valueOf(java.lang.String);
+  public static kotlin.enums.EnumEntries<com.anastream.app.data.model.MediaCategory> getEntries();
+}
+Compiled from "MediaContent.kt"
+public final class com.anastream.app.data.model.MediaContent {
+  public com.anastream.app.data.model.MediaContent(long, java.lang.String, java.lang.String, java.lang.String, com.anastream.app.data.model.MediaCategory, java.lang.String);
+  public com.anastream.app.data.model.MediaContent(long, java.lang.String, java.lang.String, java.lang.String, com.anastream.app.data.model.MediaCategory, java.lang.String, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final long getId();
+  public final java.lang.String getTitle();
+  public final java.lang.String getPosterUrl();
+  public final java.lang.String getPageUrl();
+  public final com.anastream.app.data.model.MediaCategory getCategory();
+  public final java.lang.String getVideoUrl();
+  public final long component1();
+  public final java.lang.String component2();
+  public final java.lang.String component3();
+  public final java.lang.String component4();
+  public final com.anastream.app.data.model.MediaCategory component5();
+  public final java.lang.String component6();
+  public final com.anastream.app.data.model.MediaContent copy(long, java.lang.String, java.lang.String, java.lang.String, com.anastream.app.data.model.MediaCategory, java.lang.String);
+  public static com.anastream.app.data.model.MediaContent copy$default(com.anastream.app.data.model.MediaContent, long, java.lang.String, java.lang.String, java.lang.String, com.anastream.app.data.model.MediaCategory, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "Models.kt"
+public final class com.anastream.app.data.model.MediaDetails {
+  public com.anastream.app.data.model.MediaDetails(java.lang.String, java.lang.String, java.lang.String, java.util.List<java.lang.String>, java.lang.String);
+  public final java.lang.String getTitle();
+  public final java.lang.String getDescription();
+  public final java.lang.String getPosterUrl();
+  public final java.util.List<java.lang.String> getGenres();
+  public final java.lang.String getStatus();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final java.lang.String component3();
+  public final java.util.List<java.lang.String> component4();
+  public final java.lang.String component5();
+  public final com.anastream.app.data.model.MediaDetails copy(java.lang.String, java.lang.String, java.lang.String, java.util.List<java.lang.String>, java.lang.String);
+  public static com.anastream.app.data.model.MediaDetails copy$default(com.anastream.app.data.model.MediaDetails, java.lang.String, java.lang.String, java.lang.String, java.util.List, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "Models.kt"
+public final class com.anastream.app.data.model.MediaEpisode {
+  public com.anastream.app.data.model.MediaEpisode(java.lang.String, float, java.lang.String, java.lang.String);
+  public final java.lang.String getName();
+  public final float getEpisodeNumber();
+  public final java.lang.String getUrl();
+  public final java.lang.String getThumbnailUrl();
+  public final java.lang.String component1();
+  public final float component2();
+  public final java.lang.String component3();
+  public final java.lang.String component4();
+  public final com.anastream.app.data.model.MediaEpisode copy(java.lang.String, float, java.lang.String, java.lang.String);
+  public static com.anastream.app.data.model.MediaEpisode copy$default(com.anastream.app.data.model.MediaEpisode, java.lang.String, float, java.lang.String, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "Models.kt"
+public final class com.anastream.app.data.model.MediaMusic {
+  public com.anastream.app.data.model.MediaMusic(java.lang.String, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>);
+  public com.anastream.app.data.model.MediaMusic(java.lang.String, java.lang.String, java.lang.String, java.util.Map, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final java.lang.String getUrl();
+  public final java.lang.String getQuality();
+  public final java.lang.String getResolution();
+  public final java.util.Map<java.lang.String, java.lang.String> getHeaders();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final java.lang.String component3();
+  public final java.util.Map<java.lang.String, java.lang.String> component4();
+  public final com.anastream.app.data.model.MediaMusic copy(java.lang.String, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>);
+  public static com.anastream.app.data.model.MediaMusic copy$default(com.anastream.app.data.model.MediaMusic, java.lang.String, java.lang.String, java.lang.String, java.util.Map, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "Models.kt"
+public final class com.anastream.app.data.model.MediaSeason {
+  public com.anastream.app.data.model.MediaSeason(java.lang.String, java.lang.String);
+  public final java.lang.String getName();
+  public final java.lang.String getUrl();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final com.anastream.app.data.model.MediaSeason copy(java.lang.String, java.lang.String);
+  public static com.anastream.app.data.model.MediaSeason copy$default(com.anastream.app.data.model.MediaSeason, java.lang.String, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "Models.kt"
+public final class com.anastream.app.data.model.MediaVideo {
+  public com.anastream.app.data.model.MediaVideo(java.lang.String, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.util.List<com.anastream.app.data.model.Subtitle>, java.util.List<com.anastream.app.data.model.AudioTrack>);
+  public com.anastream.app.data.model.MediaVideo(java.lang.String, java.lang.String, java.lang.String, java.util.Map, java.util.List, java.util.List, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final java.lang.String getUrl();
+  public final java.lang.String getQuality();
+  public final java.lang.String getResolution();
+  public final java.util.Map<java.lang.String, java.lang.String> getHeaders();
+  public final java.util.List<com.anastream.app.data.model.Subtitle> getSubtitles();
+  public final void setSubtitles(java.util.List<com.anastream.app.data.model.Subtitle>);
+  public final java.util.List<com.anastream.app.data.model.AudioTrack> getAudioTrack();
+  public final void setAudioTrack(java.util.List<com.anastream.app.data.model.AudioTrack>);
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final java.lang.String component3();
+  public final java.util.Map<java.lang.String, java.lang.String> component4();
+  public final java.util.List<com.anastream.app.data.model.Subtitle> component5();
+  public final java.util.List<com.anastream.app.data.model.AudioTrack> component6();
+  public final com.anastream.app.data.model.MediaVideo copy(java.lang.String, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.util.List<com.anastream.app.data.model.Subtitle>, java.util.List<com.anastream.app.data.model.AudioTrack>);
+  public static com.anastream.app.data.model.MediaVideo copy$default(com.anastream.app.data.model.MediaVideo, java.lang.String, java.lang.String, java.lang.String, java.util.Map, java.util.List, java.util.List, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "Models.kt"
+public final class com.anastream.app.data.model.Subtitle {
+  public com.anastream.app.data.model.Subtitle(java.lang.String, java.lang.String);
+  public final java.lang.String getUrl();
+  public final java.lang.String getLang();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final com.anastream.app.data.model.Subtitle copy(java.lang.String, java.lang.String);
+  public static com.anastream.app.data.model.Subtitle copy$default(com.anastream.app.data.model.Subtitle, java.lang.String, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "DetailedMediaSource.kt"
+public final class com.anastream.app.data.sources.DetailedMediaSource$DefaultImpls {
+  public static java.lang.Object fetchMainSlider(com.anastream.app.data.sources.DetailedMediaSource, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public static java.lang.Object fetchPopular(com.anastream.app.data.sources.DetailedMediaSource, int, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public static java.lang.Object fetchHomeLatestEpisodes(com.anastream.app.data.sources.DetailedMediaSource, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public static java.lang.Object search(com.anastream.app.data.sources.DetailedMediaSource, int, java.lang.String, java.util.List<com.anastream.app.domain.model.ContentFilter>, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public static java.lang.Object fetchVideoLinks(com.anastream.app.data.sources.DetailedMediaSource, java.lang.String, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaVideo>>);
+  public static java.lang.Object fetchHomeSections(com.anastream.app.data.sources.DetailedMediaSource, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.domain.model.HomeSection>>);
+  public static java.lang.Object fetchSectionPage(com.anastream.app.data.sources.DetailedMediaSource, java.lang.String, int, kotlin.coroutines.Continuation<? super com.anastream.app.domain.model.ContentPage>);
+  public static java.util.List<com.anastream.app.domain.model.ContentFilter> getFilterList(com.anastream.app.data.sources.DetailedMediaSource);
+}
+Compiled from "DetailedMediaSource.kt"
+public interface com.anastream.app.data.sources.DetailedMediaSource extends com.anastream.app.data.sources.MediaSource {
+  public abstract java.lang.Object fetchMediaDetails(java.lang.String, kotlin.coroutines.Continuation<? super com.anastream.app.data.model.MediaDetails>);
+  public abstract java.lang.Object fetchSeasons(java.lang.String, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaSeason>>);
+  public abstract java.lang.Object fetchEpisodes(java.lang.String, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaEpisode>>);
+}
+Compiled from "MediaSource.kt"
+public final class com.anastream.app.data.sources.MediaSource$DefaultImpls {
+  public static java.lang.Object fetchMainSlider(com.anastream.app.data.sources.MediaSource, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public static java.lang.Object fetchPopular(com.anastream.app.data.sources.MediaSource, int, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public static java.lang.Object fetchHomeLatestEpisodes(com.anastream.app.data.sources.MediaSource, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public static java.lang.Object search(com.anastream.app.data.sources.MediaSource, int, java.lang.String, java.util.List<com.anastream.app.domain.model.ContentFilter>, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public static java.lang.Object fetchVideoLinks(com.anastream.app.data.sources.MediaSource, java.lang.String, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaVideo>>);
+  public static java.lang.Object fetchHomeSections(com.anastream.app.data.sources.MediaSource, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.domain.model.HomeSection>>);
+  public static java.lang.Object fetchSectionPage(com.anastream.app.data.sources.MediaSource, java.lang.String, int, kotlin.coroutines.Continuation<? super com.anastream.app.domain.model.ContentPage>);
+  public static java.util.List<com.anastream.app.domain.model.ContentFilter> getFilterList(com.anastream.app.data.sources.MediaSource);
+}
+Compiled from "MediaSource.kt"
+public interface com.anastream.app.data.sources.MediaSource {
+  public abstract java.lang.String getId();
+  public abstract java.lang.String getDisplayName();
+  public abstract java.lang.String getBaseUrl();
+  public abstract java.lang.Object fetchLatest(int, com.anastream.app.data.model.MediaCategory, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public abstract java.lang.Object fetchMainSlider(kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public abstract java.lang.Object fetchPopular(int, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public abstract java.lang.Object fetchHomeLatestEpisodes(kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public abstract java.lang.Object search(int, java.lang.String, java.util.List<com.anastream.app.domain.model.ContentFilter>, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaContent>>);
+  public abstract java.lang.Object fetchVideoLinks(java.lang.String, kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.data.model.MediaVideo>>);
+  public abstract java.lang.Object fetchHomeSections(kotlin.coroutines.Continuation<? super java.util.List<com.anastream.app.domain.model.HomeSection>>);
+  public abstract java.lang.Object fetchSectionPage(java.lang.String, int, kotlin.coroutines.Continuation<? super com.anastream.app.domain.model.ContentPage>);
+  public abstract java.util.List<com.anastream.app.domain.model.ContentFilter> getFilterList();
+}
+Compiled from "SourceCategory.kt"
+public final class com.anastream.app.data.sources.SourceCategory$Companion {
+  public final com.anastream.app.data.sources.SourceCategory fromId(java.lang.String);
+  public final java.util.List<com.anastream.app.data.sources.SourceCategory> getSelectable();
+  public com.anastream.app.data.sources.SourceCategory$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "Comparisons.kt"
+public final class com.anastream.app.data.sources.SourceCategory$special$$inlined$sortedBy$1<T> implements java.util.Comparator {
+  public com.anastream.app.data.sources.SourceCategory$special$$inlined$sortedBy$1();
+  public final int compare(T, T);
+}
+Compiled from "SourceCategory.kt"
+public final class com.anastream.app.data.sources.SourceCategory extends java.lang.Enum<com.anastream.app.data.sources.SourceCategory> {
+  public static final com.anastream.app.data.sources.SourceCategory$Companion Companion;
+  public static final com.anastream.app.data.sources.SourceCategory MOVIES;
+  public static final com.anastream.app.data.sources.SourceCategory ANIME;
+  public static final com.anastream.app.data.sources.SourceCategory ASIAN;
+  public static final com.anastream.app.data.sources.SourceCategory SPORTS_LIVE;
+  public static final com.anastream.app.data.sources.SourceCategory KIDS;
+  public static final com.anastream.app.data.sources.SourceCategory MUSIC;
+  public static final com.anastream.app.data.sources.SourceCategory GLOBAL;
+  public static final com.anastream.app.data.sources.SourceCategory EXPERIMENTAL;
+  public final java.lang.String getId();
+  public final int getOrder();
+  public final boolean getInternalOnly();
+  public static com.anastream.app.data.sources.SourceCategory[] values();
+  public static com.anastream.app.data.sources.SourceCategory valueOf(java.lang.String);
+  public static kotlin.enums.EnumEntries<com.anastream.app.data.sources.SourceCategory> getEntries();
+  public static final java.util.List access$getSelectable$cp();
+}
+Compiled from "ContentFilter.kt"
+public final class com.anastream.app.domain.model.ContentFilter {
+  public com.anastream.app.domain.model.ContentFilter(java.lang.String, java.lang.String);
+  public final java.lang.String getKey();
+  public final java.lang.String getValue();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final com.anastream.app.domain.model.ContentFilter copy(java.lang.String, java.lang.String);
+  public static com.anastream.app.domain.model.ContentFilter copy$default(com.anastream.app.domain.model.ContentFilter, java.lang.String, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "ContentFilter.kt"
+public final class com.anastream.app.domain.model.ContentFilterKt {
+}
+Compiled from "ContentItem.kt"
+public final class com.anastream.app.domain.model.ContentItem {
+  public com.anastream.app.domain.model.ContentItem(java.lang.String, java.lang.String, java.lang.String);
+  public final java.lang.String getTitle();
+  public final java.lang.String getUrl();
+  public final java.lang.String getThumbnailUrl();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final java.lang.String component3();
+  public final com.anastream.app.domain.model.ContentItem copy(java.lang.String, java.lang.String, java.lang.String);
+  public static com.anastream.app.domain.model.ContentItem copy$default(com.anastream.app.domain.model.ContentItem, java.lang.String, java.lang.String, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "ContentPage.kt"
+public final class com.anastream.app.domain.model.ContentPage {
+  public com.anastream.app.domain.model.ContentPage(java.util.List<com.anastream.app.domain.model.ContentItem>, boolean);
+  public com.anastream.app.domain.model.ContentPage(java.util.List, boolean, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final java.util.List<com.anastream.app.domain.model.ContentItem> getItems();
+  public final boolean getHasNextPage();
+  public final java.util.List<com.anastream.app.domain.model.ContentItem> component1();
+  public final boolean component2();
+  public final com.anastream.app.domain.model.ContentPage copy(java.util.List<com.anastream.app.domain.model.ContentItem>, boolean);
+  public static com.anastream.app.domain.model.ContentPage copy$default(com.anastream.app.domain.model.ContentPage, java.util.List, boolean, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "HomeSection.kt"
+public final class com.anastream.app.domain.model.HomeSection {
+  public com.anastream.app.domain.model.HomeSection(java.lang.String, java.lang.String, java.util.List<com.anastream.app.domain.model.ContentItem>, boolean);
+  public com.anastream.app.domain.model.HomeSection(java.lang.String, java.lang.String, java.util.List, boolean, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final java.lang.String getId();
+  public final java.lang.String getTitle();
+  public final java.util.List<com.anastream.app.domain.model.ContentItem> getItems();
+  public final boolean getHasNextPage();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final java.util.List<com.anastream.app.domain.model.ContentItem> component3();
+  public final boolean component4();
+  public final com.anastream.app.domain.model.HomeSection copy(java.lang.String, java.lang.String, java.util.List<com.anastream.app.domain.model.ContentItem>, boolean);
+  public static com.anastream.app.domain.model.HomeSection copy$default(com.anastream.app.domain.model.HomeSection, java.lang.String, java.lang.String, java.util.List, boolean, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "ExtensionProvider.kt"
+public interface com.anastream.extensions.api.ExtensionHost {
+  public abstract java.lang.Object request(java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.lang.String, kotlin.coroutines.Continuation<? super com.anastream.extensions.api.ExtensionResponse>);
+}
+Compiled from "ExtensionProvider.kt"
+public interface com.anastream.extensions.api.ExtensionProvider {
+  public abstract com.anastream.app.data.sources.DetailedMediaSource createSource(com.anastream.extensions.api.ExtensionHost);
+}
+Compiled from "ExtensionProvider.kt"
+public final class com.anastream.extensions.api.ExtensionProviderKt {
+  public static final int EXTENSION_API_VERSION;
+}
+Compiled from "ExtensionProvider.kt"
+public final class com.anastream.extensions.api.ExtensionResponse {
+  public com.anastream.extensions.api.ExtensionResponse(int, java.lang.String, java.lang.String);
+  public final int getStatusCode();
+  public final java.lang.String getBody();
+  public final java.lang.String getUrl();
+  public final int component1();
+  public final java.lang.String component2();
+  public final java.lang.String component3();
+  public final com.anastream.extensions.api.ExtensionResponse copy(int, java.lang.String, java.lang.String);
+  public static com.anastream.extensions.api.ExtensionResponse copy$default(com.anastream.extensions.api.ExtensionResponse, int, java.lang.String, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
