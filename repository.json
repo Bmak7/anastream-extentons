@@ -21,7 +21,7 @@
     {
       "id": "ext.fivetv",
       "name": "Five Tv",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
       "entryClass": "com.anastream.providers.fivetv.FiveTvProvider",
       "categories": [
@@ -31,8 +31,8 @@
       ],
       "language": "ar",
       "description": "\u0641\u0627\u064a\u0641 \u062a\u064a \u0641\u064a: \u0623\u0641\u0644\u0627\u0645 \u0648\u062f\u0631\u0627\u0645\u0627 \u0622\u0633\u064a\u0648\u064a\u0629 \u0648\u0623\u0646\u0645\u064a\u060c \u0645\u0639 \u0627\u0644\u0628\u062d\u062b \u0648\u0627\u0644\u0645\u0648\u0627\u0633\u0645 \u0648\u0627\u0644\u062d\u0644\u0642\u0627\u062a.",
-      "sha256": "dbed75b3e2b7f5b1cb8975082675e9e1efdfc1b252101a579c7582799536e5eb",
-      "downloadUrl": "https://github.com/Bmak7/anastream-extentons/releases/download/providers-31d151bb9ef733481a440bd69ede82f5901fec4a/ext.fivetv-1.jar"
+      "sha256": "a6e87163bcd2ec3ab442aebdee320e7f2723dc453515afec8214e401e4b7f006",
+      "downloadUrl": "https://github.com/Bmak7/anastream-extentons/releases/download/providers-3c280a8ada6357e83d0d78828ccb88e403b2d3c8/ext.fivetv-2.jar"
     },
     {
       "id": "ext.open_media",
