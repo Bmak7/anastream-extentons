@@ -22,14 +22,14 @@ class OpenMediaSource : DetailedMediaSource {
         Movie(
             "sintel", "Sintel",
             "A young woman searches for the baby dragon she befriended. An open movie by the Blender Foundation (2010), licensed CC BY 3.0.",
-            "https://storage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg",
-            "https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+            "https://archive.org/services/img/Sintel",
+            "https://storage.googleapis.com/shaka-demo-assets/sintel/dash.mpd"
         ),
         Movie(
             "big-buck-bunny", "Big Buck Bunny",
             "A gentle rabbit stands up to three forest bullies. An open movie by the Blender Foundation (2008), licensed CC BY 3.0.",
-            "https://storage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg",
-            "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+            "https://archive.org/services/img/BigBuckBunny_328",
+            "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
         )
     )
 
@@ -57,5 +57,7 @@ class OpenMediaSource : DetailedMediaSource {
     }
     override suspend fun fetchSeasons(url: String) = if (find(url) != null) listOf(MediaSeason("Movie", url)) else emptyList()
     override suspend fun fetchEpisodes(url: String) = find(url)?.let { listOf(MediaEpisode(it.title, 1f, url, it.image)) }.orEmpty()
-    override suspend fun fetchVideoLinks(url: String) = find(url)?.let { listOf(MediaVideo(it.video, "MP4", "720p")) }.orEmpty()
+    override suspend fun fetchVideoLinks(url: String) = find(url)?.let {
+        listOf(MediaVideo(it.video, if (it.video.endsWith(".mpd")) "DASH" else "HLS", "Auto"))
+    }.orEmpty()
 }
