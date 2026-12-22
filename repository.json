@@ -1,5 +1,21 @@
 {
   "schemaVersion": 1,
   "name": "AnaStream Official Extensions",
-  "extensions": []
+  "extensions": [
+    {
+      "id": "ext.open_media",
+      "name": "Open Media",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "entryClass": "com.anastream.providers.openmedia.OpenMediaProvider",
+      "categories": [
+        "movies",
+        "global"
+      ],
+      "language": "en",
+      "description": "Open movies from the Blender Foundation: Sintel and Big Buck Bunny.",
+      "sha256": "7b4ecd20d75598352abcab90f8cfc05f5732b48fe9bf362d44d9500cfbf42669",
+      "downloadUrl": "https://github.com/Bmak7/anastream-extentons/releases/download/providers-57ca56b84d472119dfd9471b6988345e65136b58/ext.open_media-1.jar"
+    }
+  ]
 }
