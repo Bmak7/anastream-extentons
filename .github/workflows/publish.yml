@@ -1,0 +1,59 @@
+name: Build and publish providers
+
+on:
+  push:
+    branches: [main]
+    paths: ['providers/**', 'sdk/**', 'scripts/**', '*.gradle.kts', 'gradle/**', '.github/workflows/publish.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: providers-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Test SDK and providers
+        run: ./gradlew test --console=plain
+      - name: Build Android packages and catalog
+        run: python3 scripts/build_catalog.py --download-base "https://github.com/${GITHUB_REPOSITORY}/releases/download/providers-${GITHUB_SHA}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: providers
+          path: dist/*
+      - name: Publish immutable packages before updating the catalog
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="providers-${GITHUB_SHA}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" dist/*.jar --target "$GITHUB_SHA" --title "AnaStream providers ${GITHUB_SHA:0:7}" --notes 'Provider packages and SDK built from this commit. The app discovers changes through repository.json.'
+          fi
+      - name: Publish authoritative catalog
+        if: github.event_name != 'pull_request'
+        run: |
+          cp dist/repository.json repository.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add repository.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update provider catalog [skip ci]'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

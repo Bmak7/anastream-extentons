@@ -1,0 +1,10 @@
+{
+  "id": "ext.open_media",
+  "name": "Open Media",
+  "versionCode": 1,
+  "apiVersion": 1,
+  "entryClass": "com.anastream.providers.openmedia.OpenMediaProvider",
+  "categories": ["movies", "global"],
+  "language": "en",
+  "description": "Open movies from the Blender Foundation: Sintel and Big Buck Bunny."
+}
