@@ -1,0 +1,10 @@
+{
+  "id": "ext.fivetv",
+  "name": "Five Tv",
+  "versionCode": 1,
+  "apiVersion": 1,
+  "entryClass": "com.anastream.providers.fivetv.FiveTvProvider",
+  "categories": ["movies", "asian", "anime"],
+  "language": "ar",
+  "description": "فايف تي في: أفلام ودراما آسيوية وأنمي، مع البحث والمواسم والحلقات."
+}
