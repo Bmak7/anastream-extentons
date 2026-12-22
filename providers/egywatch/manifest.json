@@ -1,0 +1,10 @@
+{
+  "id": "ext.egywatch",
+  "name": "EgyWatch",
+  "versionCode": 1,
+  "apiVersion": 1,
+  "entryClass": "com.anastream.providers.egywatch.EgyWatchProvider",
+  "categories": ["movies", "anime", "sports_live"],
+  "language": "ar",
+  "description": "أفلام ومسلسلات وأنمي وقنوات مباشرة، مع المجموعات وأعمال الممثلين."
+}

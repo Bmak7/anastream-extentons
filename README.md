@@ -15,6 +15,10 @@ work to save battery. **Refresh now** checks immediately. Installed providers wo
 downloads keep the previous working version. Disabling automatic updates also pauses automatic
 additions/removals. Disabling one provider keeps it disabled across catalog refreshes.
 
+Included providers: **Open Media** (Blender open movies) and [**EgyWatch**](providers/egywatch)
+(Arabic movies, series, anime and live channels). Provider-specific behavior and limitations are
+documented beside each source.
+
 ## Add or update a provider
 
 1. Copy `providers/open-media` into `providers/your-provider` and remove its `build` directory.
