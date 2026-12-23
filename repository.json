@@ -48,6 +48,20 @@
       "description": "Open movies from the Blender Foundation: Sintel and Big Buck Bunny.",
       "sha256": "3c00b6e82cae2b05fcbb725a6ea3a22ffb15ef71861d4c5e6f0c1159356a9369",
       "downloadUrl": "https://github.com/Bmak7/anastream-extentons/releases/download/providers-7e7c45b0c85f101b2aeb36d48696e76b99ab2255/ext.open_media-2.jar"
+    },
+    {
+      "id": "ext.yacinetv",
+      "name": "YTV",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "entryClass": "com.anastream.providers.yacinetv.YacineTvProvider",
+      "categories": [
+        "sports_live"
+      ],
+      "language": "ar",
+      "description": "Live sports matches and live TV channels from Yacine TV with automatic host rotation recovery.",
+      "sha256": "2bfa9941e4023a8cff17cf55fa9255f2e316504ec16fdbe2ce36a5d48fe7b2df",
+      "downloadUrl": "https://github.com/Bmak7/anastream-extentons/releases/download/providers-1cfc69897833890bca55a21e308ca1f440baed6d/ext.yacinetv-1.jar"
     }
   ]
 }
