@@ -1,0 +1,10 @@
+{
+  "id": "ext.yacinetv",
+  "name": "YTV",
+  "versionCode": 1,
+  "apiVersion": 1,
+  "entryClass": "com.anastream.providers.yacinetv.YacineTvProvider",
+  "categories": ["sports_live"],
+  "language": "ar",
+  "description": "Live sports matches and live TV channels from Yacine TV with automatic host rotation recovery."
+}
