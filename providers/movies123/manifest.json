@@ -1,0 +1,10 @@
+{
+  "id": "ext.movies123",
+  "name": "123Movies",
+  "versionCode": 1,
+  "apiVersion": 1,
+  "entryClass": "com.anastream.providers.movies123.Movies123Provider",
+  "categories": ["movies", "global"],
+  "language": "en",
+  "description": "123Movies catalog for movies and TV series with direct HLS playback and Arabic subtitle prioritization."
+}

@@ -16,8 +16,9 @@ downloads keep the previous working version. Disabling automatic updates also pa
 additions/removals. Disabling one provider keeps it disabled across catalog refreshes.
 
 Included providers: **Open Media** (Blender open movies), [**EgyWatch**](providers/egywatch)
-(Arabic movies, series, anime and live channels), and [**Five Tv**](providers/fivetv)
-(Asian drama, movies and anime). Provider-specific behavior and limitations are
+(Arabic movies, series, anime and live channels), [**Five Tv**](providers/fivetv)
+(Asian drama, movies and anime), and [**123Movies**](providers/movies123)
+(global movies and series with Arabic subtitle prioritization). Provider-specific behavior and limitations are
 documented beside each source.
 
 ## Add or update a provider
