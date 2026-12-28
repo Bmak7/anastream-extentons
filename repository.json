@@ -35,6 +35,21 @@
       "downloadUrl": "https://github.com/Bmak7/anastream-extentons/releases/download/providers-3c280a8ada6357e83d0d78828ccb88e403b2d3c8/ext.fivetv-2.jar"
     },
     {
+      "id": "ext.movies123",
+      "name": "123Movies",
+      "versionCode": 1,
+      "apiVersion": 1,
+      "entryClass": "com.anastream.providers.movies123.Movies123Provider",
+      "categories": [
+        "movies",
+        "global"
+      ],
+      "language": "en",
+      "description": "123Movies catalog for movies and TV series with direct HLS playback and Arabic subtitle prioritization.",
+      "sha256": "231713221cc07efd008174896e83906291ed23a750745a9e35c7b6fa557b0305",
+      "downloadUrl": "https://github.com/Bmak7/anastream-extentons/releases/download/providers-f4d857f4f450fc0ddece00b0236f5db877f08051/ext.movies123-1.jar"
+    },
+    {
       "id": "ext.open_media",
       "name": "Open Media",
       "versionCode": 2,
@@ -52,7 +67,7 @@
     {
       "id": "ext.yacinetv",
       "name": "YTV",
-      "versionCode": 1,
+      "versionCode": 2,
       "apiVersion": 1,
       "entryClass": "com.anastream.providers.yacinetv.YacineTvProvider",
       "categories": [
@@ -60,8 +75,8 @@
       ],
       "language": "ar",
       "description": "Live sports matches and live TV channels from Yacine TV with automatic host rotation recovery.",
-      "sha256": "2bfa9941e4023a8cff17cf55fa9255f2e316504ec16fdbe2ce36a5d48fe7b2df",
-      "downloadUrl": "https://github.com/Bmak7/anastream-extentons/releases/download/providers-1cfc69897833890bca55a21e308ca1f440baed6d/ext.yacinetv-1.jar"
+      "sha256": "1ad7b4be9e688abbdc7ce51a233815e7b106dcc1f2e9e1c6d80cd20fca8f9cfb",
+      "downloadUrl": "https://github.com/Bmak7/anastream-extentons/releases/download/providers-f4d857f4f450fc0ddece00b0236f5db877f08051/ext.yacinetv-2.jar"
     }
   ]
 }
